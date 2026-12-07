@@ -1,0 +1,926 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pooja Jain Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap">
+<style>
+/* Layout: bright pop style. White page, saturated color blocks, ink outlines with hard offset shadows. Hero pairs the name with a tilting photo card on a yellow disc. */
+:root {
+  color-scheme: light;
+  --bg: #fdfcff;
+  --ink: #1a1740;
+  --ink-2: #34306a;
+  --yellow: #ffd23f;
+  --coral: #ff5d73;
+  --blue: #3b6bff;
+  --mint: #1fd1a5;
+  --violet: #7b4dff;
+  --t1: #fff1b0;
+  --t2: #c9f6e6;
+  --t3: #ffd9e2;
+  --t4: #d9e5ff;
+  --t5: #e5dcff;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+  overflow-x: hidden;
+}
+.wrap { position: relative; max-width: 1080px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; flex-wrap: wrap; }
+nav .logo { font-family: var(--display); font-weight: 800; font-size: 20px; }
+nav .logo b { color: var(--coral); }
+nav ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 2px solid transparent; }
+nav a:hover { background: var(--yellow); border-color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 28px 0 72px; perspective: 1400px; }
+.hero > * { min-width: 0; }
+.eyebrow { display: inline-block; background: var(--ink); color: #fff; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.7rem); line-height: 1.04; margin: 18px 0 16px; text-wrap: balance; letter-spacing: -.025em; }
+h1 span { background: linear-gradient(transparent 58%, var(--yellow) 58% 92%, transparent 92%); padding: 0 4px; margin: 0 -4px; }
+.lead { color: var(--ink-2); max-width: 52ch; font-size: 1.06rem; }
+.stats { display: flex; gap: 14px; margin: 26px 0; flex-wrap: wrap; }
+.stats div { display: flex; flex-direction: column; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.stats div:nth-child(1) { background: var(--t3); }
+.stats div:nth-child(2) { background: var(--t2); }
+.stats div:nth-child(3) { background: var(--t4); }
+.stats b { font-family: var(--display); font-size: 1.6rem; line-height: 1.15; }
+.stats small { color: var(--ink-2); font-size: 13px; }
+.btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; font-family: var(--body); box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.primary { background: var(--coral); }
+
+.stage { perspective: 1100px; display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; }
+.float { animation: bob 6s ease-in-out infinite; width: min(100%, 340px); }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.card3d { position: relative; width: 100%; aspect-ratio: 5 / 6; transform-style: preserve-3d; transition: transform .15s ease-out; will-change: transform; animation: spinin 1.9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes spinin { from { transform: rotateY(-200deg) rotateX(25deg) scale(.4); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+.card3d .glow { position: absolute; left: -14%; width: 128%; top: 50%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); transform: translateZ(-70px) translateY(-50%); }
+.card3d .back { position: absolute; inset: 0; border-radius: 30px; background: var(--blue); border: 3px solid var(--ink); transform: translateZ(-20px) translate(16px, 16px); }
+.card3d .photo { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; border: 4px solid var(--ink); background: #fff; transform: translateZ(10px); }
+.card3d .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.chip3d { position: absolute; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #fff; border: 2.5px solid var(--ink); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; animation: drift 4.5s ease-in-out infinite; }
+.chip3d::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); border: 1.5px solid var(--ink); margin-right: 8px; }
+.c1 { top: 6%; left: -9%; --z: 90px; transform: translateZ(90px); }
+.c2 { top: 40%; right: -8%; --z: 110px; transform: translateZ(110px); animation-delay: -1.2s; }
+.c2::before { background: var(--mint); }
+.c3 { bottom: 12%; left: -6%; --z: 80px; transform: translateZ(80px); animation-delay: -2.4s; }
+.c3::before { background: var(--violet); }
+.c4 { bottom: -3%; right: 8%; --z: 100px; transform: translateZ(100px); animation-delay: -3.4s; }
+.c4::before { background: var(--yellow); }
+@keyframes drift { 0%, 100% { transform: translateZ(var(--z)) translateY(0); } 50% { transform: translateZ(var(--z)) translateY(-14px); } }
+
+.hero .eyebrow, .hero h1, .hero .lead, .hero .stats, .hero .btns { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; transform-origin: 0 100%; }
+.hero h1 { animation-delay: .2s; }
+.hero .lead { animation-delay: .4s; }
+.hero .stats { animation-delay: .6s; }
+.hero .btns { animation-delay: .8s; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) rotateX(-55deg); } to { opacity: 1; transform: none; } }
+
+section { padding: 48px 0; }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 6px; letter-spacing: -.015em; }
+h2::after { content: ""; display: block; width: 64px; height: 8px; border-radius: 4px; background: var(--coral); margin-top: 8px; }
+#skills h2::after { background: var(--mint); }
+#contact h2::after { background: var(--violet); }
+.sub { color: var(--ink-2); margin: 14px 0 28px; }
+
+.jobs { display: grid; gap: 22px; perspective: 1200px; }
+.job { position: relative; border: 2.5px solid var(--ink); border-radius: 20px; padding: 22px 24px; box-shadow: 6px 6px 0 var(--ink); transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+.job:nth-child(5n+1) { background: var(--t1); }
+.job:nth-child(5n+2) { background: var(--t2); }
+.job:nth-child(5n+3) { background: var(--t3); }
+.job:nth-child(5n+4) { background: var(--t4); }
+.job:nth-child(5n+5) { background: var(--t5); }
+.job .rail { display: none; }
+.job-head { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; transform: translateZ(26px); }
+.job h3 { margin: 0 0 6px; font-family: var(--display); font-size: 1.2rem; }
+.job .co { display: inline-block; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 12px; font-weight: 700; font-size: 14px; }
+.job .when { color: var(--ink-2); font-size: 14px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.job ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); transform: translateZ(14px); }
+.job li { margin: 5px 0; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols > * { min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag { padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.tag:hover { transform: translate(-2px, -2px) rotate(-1.5deg); box-shadow: 5px 5px 0 var(--ink); }
+.tag.skill:nth-child(5n+1) { background: var(--t1); }
+.tag.skill:nth-child(5n+2) { background: var(--t2); }
+.tag.skill:nth-child(5n+3) { background: var(--t3); }
+.tag.skill:nth-child(5n+4) { background: var(--t4); }
+.tag.skill:nth-child(5n+5) { background: var(--t5); }
+h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; font-weight: 700; }
+.edu b { font-family: var(--display); }
+.edu span { color: var(--ink-2); display: block; font-size: 14px; }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; perspective: 1200px; }
+.contact > * { min-width: 0; }
+.cbox { border: 2.5px solid var(--ink); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 5px 5px 0 var(--ink); transform-style: preserve-3d; transition: transform .25s ease-out; }
+.cbox:nth-child(1) { background: var(--t1); }
+.cbox:nth-child(2) { background: var(--t2); }
+.cbox:nth-child(3) { background: var(--t3); }
+.cbox small { letter-spacing: .1em; text-transform: uppercase; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.cbox span, .cbox a { overflow-wrap: anywhere; font-weight: 600; }
+.cbox span { user-select: all; }
+.cbox button { align-self: flex-start; margin-top: 6px; padding: 6px 14px; border-radius: 9px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; font-family: var(--body); font-weight: 700; font-size: 13px; }
+.cbox button:hover { background: var(--yellow); }
+footer { text-align: center; color: var(--ink-2); font-size: 13px; padding-top: 24px; }
+
+.bar { position: fixed; z-index: 8; left: 0; top: 0; height: 5px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--coral), var(--yellow), var(--mint), var(--blue)); }
+
+/* ---- Talking avatar in the hero ---- */
+.btn svg { width: 14px; height: 14px; margin-right: 8px; fill: currentColor; }
+.card3d { --stage-a: #7b4dff; --stage-b: #ff6fa5; }
+.card3d .photo svg { width: 100%; height: 100%; display: block; }
+.bubble { position: relative; width: min(100%, 390px); min-height: 118px; display: flex; align-items: center; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 22px; padding: 14px 18px; box-shadow: 5px 5px 0 var(--ink); font-size: 1.05rem; line-height: 1.5; font-weight: 500; }
+.bubble::after { content: ""; position: absolute; left: 58%; bottom: -15px; width: 24px; height: 24px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg); }
+.bubble span { padding: 0 1px; border-radius: 4px; transition: background .12s; }
+.bubble span.on { background: var(--yellow); }
+.talkbar { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.talkbar .btn { padding: 8px 16px; font-size: 14px; border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
+.btn.attn { background: var(--coral); animation: nudge 1.3s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.talk-st { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.lid { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+#shoulders { animation: breathe 5s ease-in-out infinite; transform-origin: 200px 480px; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 56px; padding-top: 8px; }
+  .stage { order: -1; padding: 0 28px; }
+  .cols { grid-template-columns: 1fr; }
+  .job .when { text-align: left; }
+  .c1 { left: -4%; } .c2 { right: -4%; } .c3 { left: -2%; }
+}
+@media (max-width: 600px) {
+  .float { width: min(100%, 250px); }
+  .chip3d { display: none; }
+  .bubble { min-height: 132px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn.attn, .float, .card3d, .chip3d, .hero .eyebrow, .hero h1, .hero .lead, .hero .stats, .hero .btns, .lid, #shoulders { animation: none; }
+}
+
+.talkbar .btn.primary { background: var(--coral); }
+.talkbar .btn.ping { animation: ping 1.4s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(255,93,115,.7); } 70%, 100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 14px rgba(255,93,115,0); } }
+.fits { display: flex; gap: 8px; align-items: center; }
+.fit { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--ink); cursor: pointer; padding: 0; }
+.fit[aria-checked="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--violet); }
+.f0 { background: linear-gradient(180deg, #17171d 0 50%, #86aee8 50%); }
+.f1 { background: repeating-linear-gradient(-38deg, #f0c8aa 0 4px, #7c1d2e 4px 8px, #b5672d 8px 11px); }
+.f2 { background: linear-gradient(90deg, #2f5597 0 30%, #17171d 30% 70%, #2f5597 70%); }
+.talk-st { flex-basis: 100%; text-align: center; min-height: 1.2em; }
+@media (prefers-reduced-motion: reduce) { .talkbar .btn.ping { animation: none; } }
+
+/* ---- Avatar stays beside the page while scrolling (desktop) / in a top strip (phone) ---- */
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 48px; }
+nav { grid-column: 1 / -1; grid-row: 1; }
+.hero { display: contents; }
+.hero > div:first-child { grid-column: 1; grid-row: 2; padding: 28px 0 40px; align-self: start; min-width: 0; }
+.hero > .stage { grid-column: 2; grid-row: 2 / span 5; position: sticky; top: 16px; align-self: start; padding-top: 28px; }
+#experience { grid-column: 1; grid-row: 3; min-width: 0; }
+#skills { grid-column: 1; grid-row: 4; min-width: 0; }
+#contact { grid-column: 1; grid-row: 5; min-width: 0; }
+footer { grid-column: 1; grid-row: 6; }
+.stage .float { width: min(100%, 300px); }
+@media (max-width: 900px) {
+  .wrap { display: flex; flex-direction: column; }
+  nav { order: -2; }
+  .hero > .stage { order: -1; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 7; display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "card bubble" "card bar"; column-gap: 16px; row-gap: 8px; align-items: center; padding: 10px 0; margin-bottom: 14px; background: var(--bg); border-bottom: 3px solid var(--ink); }
+  .stage .float { grid-area: card; width: 92px; animation: none; }
+  .stage .bubble { grid-area: bubble; width: 100%; height: 92px; min-height: 0; overflow-y: auto; padding: 8px 12px; font-size: .82rem; line-height: 1.35; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .stage .bubble::after { display: none; }
+  .stage .talkbar { grid-area: bar; justify-content: flex-start; gap: 10px; }
+  .stage .talkbar .btn { padding: 4px 12px; font-size: 12px; box-shadow: 2px 2px 0 var(--ink); border-width: 2px; }
+  .stage .talk-st { flex-basis: auto; text-align: left; font-size: 11px; min-height: 0; }
+  .stage .card3d .glow { display: none; }
+  .stage .card3d .back { transform: translateZ(-20px) translate(6px, 6px); border-width: 2px; }
+  .stage .card3d .photo { border-width: 3px; border-radius: 18px; }
+  .stage .card3d .back { border-radius: 18px; }
+  .hero > div:first-child { padding: 12px 0 32px; }
+}
+</style>
+<div class="wrap">
+  <nav>
+    <div class="logo">Pooja<b>.</b>Jain</div>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Full Stack Developer · Mumbai</div>
+      <h1>Hi, I'm <span>Pooja Jain</span></h1>
+      <p class="lead">Full stack developer with 10 years of experience in PHP and Python, delivering e-commerce platforms, CMS-based sites and custom web applications, from layout and development through QA testing and release.</p>
+      <div class="stats">
+        <div><b>10+</b><small>years building for the web</small></div>
+        <div><b>5</b><small>companies</small></div>
+        <div><b>PHP · Python</b><small>core stack</small></div>
+      </div>
+      <div class="btns">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="#experience">See my work history</a>
+      </div>
+    </div>
+    <div class="stage">
+      <!-- Optional recorded intro: save Pooja's own recording as pooja-intro.mp3 next to this page
+           (or replace the src with a data:audio/mpeg;base64,... URI). When it loads, it plays instead of the browser voice. -->
+      <audio id="introAudio" preload="auto" src="pooja-intro.mp3"></audio>
+      <div class="bubble" id="introBubble" aria-live="polite">Hi there! I'm Pooja. Scroll down and I'll introduce myself.</div>
+      <div class="float">
+        <div class="card3d" id="heroCard" data-max="16">
+          <div class="glow"></div>
+          <div class="back"></div>
+          <div class="photo"><svg id="heroAvatar" viewBox="0 0 400 480" role="img" aria-label="Cute illustrated avatar of Pooja with a ponytail, a black tee and light blue pants">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color:var(--stage-a)"/>
+      <stop offset="1" style="stop-color:var(--stage-b)"/>
+    </linearGradient>
+    <radialGradient id="skinG" cx=".5" cy=".42" r=".65">
+      <stop offset="0" stop-color="#f0c29c"/>
+      <stop offset="1" stop-color="#dba070"/>
+    </radialGradient>
+    <pattern id="pStripe" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <rect width="40" height="40" fill="#f0c8aa"/>
+      <rect y="0" width="40" height="9" fill="#7c1d2e"/>
+      <rect y="12" width="40" height="3" fill="#1a1a1a"/>
+      <rect y="20" width="40" height="8" fill="#b5672d"/>
+      <rect y="31" width="40" height="3" fill="#ffffff"/>
+    </pattern>
+    <pattern id="pPlaid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#d9475b"/>
+      <rect x="0" width="7" height="16" fill="#27305e" opacity=".85"/>
+      <rect y="0" width="16" height="7" fill="#27305e" opacity=".85"/>
+    </pattern>
+    <clipPath id="mClip"><path id="mClipPath" d=""/></clipPath>
+  </defs>
+
+  <rect width="400" height="480" fill="url(#bgGrad)"/>
+  <circle cx="340" cy="80" r="80" fill="#fff" opacity=".1"/>
+  <circle cx="50" cy="400" r="95" fill="#fff" opacity=".09"/>
+  <g fill="#fff" opacity=".8">
+    <path d="M52 62 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+    <path d="M350 190 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    <path d="M326 330 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    <circle cx="36" cy="250" r="4"/><circle cx="372" cy="270" r="3"/><circle cx="88" cy="20" r="3"/>
+  </g>
+  <ellipse cx="200" cy="466" rx="108" ry="9" fill="#000" opacity=".18"/>
+
+  <g id="shoulders">
+    <rect x="186" y="262" width="28" height="34" rx="10" fill="#cf9568"/>
+
+    <!-- outfit 0: black Florida tee, plaid shirt tied at the waist, light blue pants -->
+    <g id="outfit0">
+      <path d="M146 350 L199 350 L198 432 L124 432 Z" fill="#86aee8"/>
+      <path d="M201 350 L254 350 L276 432 L202 432 Z" fill="#86aee8"/>
+      <path d="M172 362 L166 428 M230 362 L238 428" stroke="#6f97d6" stroke-width="2.4" opacity=".7" fill="none"/>
+      <path d="M118 430 H198 V448 Q198 458 186 458 H128 Q114 458 116 446 Z" fill="#fff"/>
+      <path d="M118 436 Q132 428 148 436 L142 452 L116 450 Z" fill="#ffd23f"/>
+      <path d="M202 430 H282 V446 Q284 458 272 458 H214 Q202 458 202 448 Z" fill="#fff"/>
+      <path d="M282 436 Q268 428 252 436 L258 452 L284 450 Z" fill="#ffd23f"/>
+      <path d="M146 290 Q200 274 254 290 L258 352 L142 352 Z" fill="#17171d"/>
+      <text x="200" y="312" text-anchor="middle" style="font:800 12px Sora,Inter,sans-serif;fill:#fff;letter-spacing:.6px">FLORIDA</text>
+      <text x="200" y="329" text-anchor="middle" style="font:800 13px Sora,Inter,sans-serif;fill:#ff9ecb;letter-spacing:.6px">1986</text>
+      <path d="M158 350 L150 394 L174 392 L178 352 Z" fill="#3a4258"/>
+      <path d="M140 338 Q200 352 260 338 L262 356 Q200 370 138 356 Z" fill="url(#pPlaid)"/>
+      <circle cx="152" cy="350" r="10" fill="url(#pPlaid)"/>
+      <path d="M144 354 L130 382 L146 388 L156 360 Z" fill="url(#pPlaid)"/>
+      <path d="M150 296 L126 322" stroke="#17171d" stroke-width="19" stroke-linecap="round"/>
+      <path d="M126 322 L150 342" stroke="#dba070" stroke-width="13" stroke-linecap="round"/>
+      <path d="M250 296 L274 322" stroke="#17171d" stroke-width="19" stroke-linecap="round"/>
+      <path d="M274 322 L250 342" stroke="#dba070" stroke-width="13" stroke-linecap="round"/>
+    </g>
+
+    <!-- outfit 1: striped top, black pants -->
+    <g id="outfit1" style="display:none">
+      <path d="M146 350 L199 350 L198 432 L124 432 Z" fill="#1d1d26"/>
+      <path d="M201 350 L254 350 L276 432 L202 432 Z" fill="#1d1d26"/>
+      <path d="M118 440 H198 V450 Q198 458 186 458 H128 Q114 458 116 448 Z" fill="#3a2a22"/>
+      <path d="M202 440 H282 V448 Q284 458 272 458 H214 Q202 458 202 450 Z" fill="#3a2a22"/>
+      <path d="M146 290 Q200 274 254 290 L258 354 L142 354 Z" fill="url(#pStripe)"/>
+      <path d="M176 290 Q200 316 224 290" stroke="#e2b24f" stroke-width="2" fill="none"/>
+      <path d="M150 296 L126 322" stroke="url(#pStripe)" stroke-width="19" stroke-linecap="round"/>
+      <path d="M126 322 L150 342" stroke="url(#pStripe)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M250 296 L274 322" stroke="url(#pStripe)" stroke-width="19" stroke-linecap="round"/>
+      <path d="M274 322 L250 342" stroke="url(#pStripe)" stroke-width="15" stroke-linecap="round"/>
+    </g>
+
+    <!-- outfit 2: denim vest over black tee, white pants -->
+    <g id="outfit2" style="display:none">
+      <path d="M146 350 L199 350 L198 432 L128 432 Z" fill="#f4f4fa"/>
+      <path d="M201 350 L254 350 L272 432 L202 432 Z" fill="#f4f4fa"/>
+      <path d="M172 362 L168 426 M230 362 L236 426" stroke="#d6d6e4" stroke-width="2.4" fill="none"/>
+      <path d="M122 430 H198 V448 Q198 458 186 458 H130 Q118 458 120 446 Z" fill="#fff" stroke="#d6d6e4" stroke-width="2"/>
+      <path d="M202 430 H278 V446 Q280 458 270 458 H214 Q202 458 202 448 Z" fill="#fff" stroke="#d6d6e4" stroke-width="2"/>
+      <path d="M146 290 Q200 274 254 290 L258 352 L142 352 Z" fill="#17171d"/>
+      <path d="M148 294 L186 290 L188 352 L142 352 Z" fill="#2f5597"/>
+      <path d="M252 294 L214 290 L212 352 L258 352 Z" fill="#2f5597"/>
+      <circle cx="180" cy="312" r="2.8" fill="#e2b24f"/><circle cx="180" cy="334" r="2.8" fill="#e2b24f"/>
+      <circle cx="220" cy="312" r="2.8" fill="#e2b24f"/><circle cx="220" cy="334" r="2.8" fill="#e2b24f"/>
+      <path d="M150 296 L126 322" stroke="#17171d" stroke-width="19" stroke-linecap="round"/>
+      <path d="M126 322 L150 342" stroke="#17171d" stroke-width="15" stroke-linecap="round"/>
+      <path d="M250 296 L274 322" stroke="#17171d" stroke-width="19" stroke-linecap="round"/>
+      <path d="M274 322 L250 342" stroke="#17171d" stroke-width="15" stroke-linecap="round"/>
+      <rect x="140" y="332" width="20" height="6" rx="3" fill="#ff5d9e" transform="rotate(38 150 335)"/>
+    </g>
+
+    <circle cx="151" cy="344" r="8.5" fill="#dba070"/>
+    <circle cx="249" cy="344" r="8.5" fill="#dba070"/>
+  </g>
+
+  <g id="headG">
+    <!-- ponytail over the shoulder -->
+    <path d="M262 205 C314 226 332 288 316 346 C308 368 278 364 280 336 C284 292 268 262 250 240 Z" fill="#2a1a13"/>
+    <path d="M296 250 C306 285 304 318 298 346" stroke="#4a2f23" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+    <ellipse cx="262" cy="216" rx="7" ry="12" transform="rotate(-28 262 216)" fill="#ff5d73"/>
+
+    <!-- ears and earrings -->
+    <ellipse cx="83" cy="180" rx="10" ry="15" fill="#d99a6c"/>
+    <ellipse cx="317" cy="180" rx="10" ry="15" fill="#d99a6c"/>
+    <g id="earrings">
+      <circle cx="84" cy="194" r="4.2" fill="#ffd23f" stroke="#c9961a" stroke-width="1.4"/>
+      <circle cx="316" cy="194" r="4.2" fill="#ffd23f" stroke="#c9961a" stroke-width="1.4"/>
+    </g>
+
+    <!-- head -->
+    <path d="M80 160 C80 90 130 52 200 52 C270 52 320 90 320 160 C320 232 270 276 200 276 C130 276 80 232 80 160 Z" fill="url(#skinG)"/>
+    <ellipse cx="118" cy="224" rx="20" ry="12" fill="#ff7a8a" opacity=".42"/>
+    <ellipse cx="282" cy="224" rx="20" ry="12" fill="#ff7a8a" opacity=".42"/>
+
+    <!-- brows -->
+    <path d="M128 152 Q150 138 174 148" stroke="#2a1810" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+    <path d="M226 148 Q250 138 272 152" stroke="#2a1810" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+
+    <!-- big cute eyes -->
+    <g class="lid l">
+      <ellipse cx="150" cy="186" rx="21" ry="25" fill="#fff"/>
+      <g id="pupilL">
+        <ellipse cx="150" cy="188" rx="15" ry="19" fill="#2a1812"/>
+        <ellipse cx="150" cy="196" rx="11" ry="9" fill="#6a4030" opacity=".8"/>
+        <ellipse cx="150" cy="186" rx="7" ry="9.5" fill="#0b0605"/>
+        <circle cx="144" cy="179" r="5.5" fill="#fff"/><circle cx="157" cy="196" r="2.6" fill="#fff" opacity=".9"/>
+      </g>
+      <path d="M126 180 Q150 152 174 180" stroke="#160e0a" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M127 180 L118 173" stroke="#160e0a" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g class="lid r">
+      <ellipse cx="250" cy="186" rx="21" ry="25" fill="#fff"/>
+      <g id="pupilR">
+        <ellipse cx="250" cy="188" rx="15" ry="19" fill="#2a1812"/>
+        <ellipse cx="250" cy="196" rx="11" ry="9" fill="#6a4030" opacity=".8"/>
+        <ellipse cx="250" cy="186" rx="7" ry="9.5" fill="#0b0605"/>
+        <circle cx="244" cy="179" r="5.5" fill="#fff"/><circle cx="257" cy="196" r="2.6" fill="#fff" opacity=".9"/>
+      </g>
+      <path d="M226 180 Q250 152 274 180" stroke="#160e0a" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M273 180 L282 173" stroke="#160e0a" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- nose with nose stud, mole, bindi -->
+    <path d="M195 211 Q200 216 205 211" stroke="#b07448" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <circle id="noseRing" cx="208" cy="212" r="3.4" fill="#ffd23f" stroke="#c9961a" stroke-width="1.2"/>
+    <circle cx="146" cy="216" r="2.6" fill="#6a3d26"/>
+    <circle id="bindi" cx="200" cy="128" r="4.2" fill="#c21a3a" style="display:none"/>
+
+    <!-- mouth -->
+    <path id="mFill" d="" fill="#e0707a"/>
+    <g id="mInner" clip-path="url(#mClip)">
+      <rect x="170" y="218" width="60" height="50" fill="#5a1a22"/>
+      <rect id="teeth" x="183" y="232" width="34" height="7" rx="3" fill="#fff"/>
+      <ellipse id="tongue" cx="200" cy="248" rx="10" ry="6" fill="#e0707a"/>
+    </g>
+    <path id="mLine" d="" fill="none" stroke="#a03f4c" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- hair on top, parted, swept back -->
+    <path d="M82 170 C68 80 130 34 200 34 C270 34 332 80 318 170 C312 130 296 104 270 96 C246 92 224 98 208 106 C192 98 164 92 140 98 C112 108 90 136 82 170 Z" fill="#2a1a13"/>
+    <path d="M118 96 Q160 56 214 60" stroke="#5a3a2c" stroke-width="3.4" fill="none" opacity=".6" stroke-linecap="round"/>
+    <path d="M232 70 Q276 76 296 104" stroke="#5a3a2c" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+  </g>
+</svg></div>
+          <span class="chip3d c1">WordPress</span>
+          <span class="chip3d c2">Laravel</span>
+          <span class="chip3d c3">REST APIs</span>
+          <span class="chip3d c4">Python</span>
+        </div>
+      </div>
+      <div class="talkbar">
+        <button type="button" class="btn primary" id="talkToggle">Hear me</button>
+        <p class="talk-st" id="talkSt" role="status"></p>
+      </div>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">Move your cursor or finger over a card to tilt it.</p>
+    <div class="jobs">
+      <article class="job" data-tilt="6">
+        <div class="rail"></div>
+        <div class="job-head">
+          <div><h3>PHP Developer</h3><div class="co">PixelKiosk</div></div>
+          <div class="when">10/2023 – 10/2026<br>Mumbai, Maharashtra</div>
+        </div>
+        <ul>
+          <li>Design and build custom WordPress themes, plugins and reusable components for client websites.</li>
+          <li>Set up role-based access control and user management systems.</li>
+          <li>Connect websites to REST APIs and third-party services, and tune them for performance, security and scalability.</li>
+          <li>Integrate the Gmail API to read email threads.</li>
+          <li>Use AI-assisted development tools to speed up WordPress customisation and feature delivery.</li>
+        </ul>
+      </article>
+      <article class="job" data-tilt="6">
+        <div class="rail"></div>
+        <div class="job-head">
+          <div><h3>Senior Full Stack Developer</h3><div class="co">Thriive.in</div></div>
+          <div class="when">07/2019 – 12/2020<br>Mumbai, Maharashtra</div>
+        </div>
+        <ul>
+          <li>Built and maintained PHP web applications, owning both front-end interfaces and back-end logic.</li>
+          <li>Created page layouts, content presentation and user-facing features on WordPress and CodeIgniter.</li>
+        </ul>
+      </article>
+      <article class="job" data-tilt="6">
+        <div class="rail"></div>
+        <div class="job-head">
+          <div><h3>Senior Software Developer</h3><div class="co">Webix Infotech</div></div>
+          <div class="when">02/2019 – 04/2019<br>Mumbai, Maharashtra</div>
+        </div>
+        <ul>
+          <li>Designed, built and improved dynamic PHP web applications.</li>
+          <li>Built responsive layouts and interactive features, linking front-end components to back-end logic.</li>
+        </ul>
+      </article>
+      <article class="job" data-tilt="6">
+        <div class="rail"></div>
+        <div class="job-head">
+          <div><h3>Full Stack Developer</h3><div class="co">Noesis Knowledge Technology</div></div>
+          <div class="when">06/2018 – 02/2019<br>Mumbai, Maharashtra</div>
+        </div>
+        <ul>
+          <li>Worked on PHP, WordPress and WooCommerce projects across front end and back end.</li>
+          <li>Handled website customisation, API integration and database management.</li>
+        </ul>
+      </article>
+      <article class="job" data-tilt="6">
+        <div class="rail"></div>
+        <div class="job-head">
+          <div><h3>Junior PHP Developer</h3><div class="co">Nucleus Digital</div></div>
+          <div class="when">10/2014 – 05/2018<br>Matunga West, Mumbai</div>
+        </div>
+        <ul>
+          <li>Developed PHP and WordPress websites, front end and back end; handled customisation and bug fixing.</li>
+          <li>Built web applications using PHP, Python and Django.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; tools</h2>
+    <p class="sub">What I work with day to day.</p>
+    <div class="cols">
+      <div>
+        <h4>Skills</h4>
+        <div class="tags">
+          <span class="tag skill">Full Stack Development</span>
+          <span class="tag skill">Custom Web Applications</span>
+          <span class="tag skill">WordPress Themes/Plugins</span>
+          <span class="tag skill">Laravel</span>
+          <span class="tag skill">REST API Integration</span>
+          <span class="tag skill">Gmail API Integration</span>
+          <span class="tag skill">Role-Based Access Control</span>
+          <span class="tag skill">Performance &amp; Security</span>
+          <span class="tag skill">Responsive Layouts</span>
+          <span class="tag skill">AI-Assisted Development</span>
+          <span class="tag skill">Full Project Lifecycle</span>
+          <span class="tag skill">Software Development</span>
+        </div>
+      </div>
+      <div>
+        <h4>Technologies &amp; tools</h4>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">WordPress</span><span class="tag">WooCommerce</span>
+          <span class="tag">Laravel</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+          <span class="tag">CodeIgniter</span><span class="tag">Python</span><span class="tag">Django</span>
+          <span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Gmail API</span><span class="tag">Git</span>
+        </div>
+        <div style="height:28px"></div>
+        <h4>Education</h4>
+        <div class="edu"><b>Information Technology</b><span>SNDT College · 2012 – 2013</span></div>
+        <div style="height:28px"></div>
+        <h4>Interests</h4>
+        <div class="tags"><span class="tag">AI</span><span class="tag">Machine Learning</span><span class="tag">Community Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's work together</h2>
+    <p class="sub">Based in Mumbai, Maharashtra, India.</p>
+    <div class="contact">
+      <div class="cbox" data-tilt="8"><small>Email</small><span id="v-mail">jainpooh92@gmail.com</span><button type="button" data-copy="v-mail">Copy</button></div>
+      <div class="cbox" data-tilt="8"><small>Phone</small><span id="v-tel">+91 81086 18054</span><button type="button" data-copy="v-tel">Copy</button></div>
+      <div class="cbox" data-tilt="8"><small>LinkedIn</small><a href="https://linkedin.com/in/pooja-jain-51070168" target="_blank" rel="noopener">linkedin.com/in/pooja-jain-51070168</a></div>
+    </div>
+  </section>
+  <footer>© 2026 Pooja Jain</footer>
+</div>
+
+<div class="bar" id="bar" aria-hidden="true"></div>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vh = innerHeight;
+  var items = [];
+  function apply(o) {
+    o.el.style.transform = 'rotateX(' + (o.srx + o.rx).toFixed(2) + 'deg) rotateY(' + o.ry.toFixed(2) + 'deg) translateZ(' + o.stz.toFixed(1) + 'px)';
+  }
+  function register(el, max, scrollFx) {
+    var o = { el: el, max: max, rx: 0, ry: 0, srx: 0, stz: 0, hover: false, scrollFx: scrollFx };
+    items.push(o);
+    el.addEventListener('pointermove', function (e) {
+      o.hover = true;
+      var r = el.getBoundingClientRect();
+      o.rx = -((e.clientY - r.top) / r.height - 0.5) * max;
+      o.ry = ((e.clientX - r.left) / r.width - 0.5) * max;
+      apply(o);
+    });
+    function leave() { o.hover = false; o.rx = 0; o.ry = 0; apply(o); }
+    el.addEventListener('pointerleave', leave);
+    el.addEventListener('pointercancel', leave);
+    el.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') leave(); });
+    return o;
+  }
+  var hero = null;
+  if (!reduce) {
+    document.querySelectorAll('.job, .cbox').forEach(function (el) {
+      register(el, parseFloat(el.getAttribute('data-tilt')) || 6, true);
+    });
+    var hc = document.getElementById('heroCard');
+    if (hc) hero = register(hc, 12, false);
+  }
+  function scrollFx() {
+    vh = innerHeight;
+    items.forEach(function (o) {
+      if (!o.scrollFx) return;
+      var r = o.el.getBoundingClientRect();
+      var d = ((r.top + r.height / 2) - vh / 2) / (vh / 2);
+      d = Math.max(-1.3, Math.min(1.3, d));
+      o.srx = d * 8;
+      o.stz = -Math.abs(d) * 40;
+      if (!o.hover) apply(o);
+    });
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var node = document.getElementById(b.getAttribute('data-copy'));
+      var text = node.textContent;
+      function done() { var t = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1400); }
+      function fallback() {
+        var rg = document.createRange(); rg.selectNodeContents(node);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(rg);
+      }
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  var bar = document.getElementById('bar');
+  function readScroll() {
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / max)).toFixed(4) + ')';
+  }
+  addEventListener('scroll', function () { readScroll(); scrollFx(); }, { passive: true });
+  addEventListener('resize', function () { readScroll(); scrollFx(); });
+  readScroll(); scrollFx();
+
+  if (hero) {
+    var idleStart = performance.now() + 2000;
+    setInterval(function () {
+      if (hero.hover || performance.now() < idleStart) return;
+      var tt = performance.now() / 1000;
+      hero.rx = Math.sin(tt * 0.7) * 2;
+      hero.ry = Math.sin(tt * 0.5) * 6;
+      apply(hero);
+    }, 33);
+  }
+})();
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var bubble = $('introBubble'), st = $('talkSt'), toggleBtn = $('talkToggle');
+  if (!bubble) return;
+  /* a recorded intro (if present) beats any synthetic voice */
+  var rec = $('introAudio'), recOK = false;
+  if (rec) {
+    rec.addEventListener('loadedmetadata', function () { recOK = isFinite(rec.duration) && rec.duration > 0; });
+    rec.addEventListener('error', function () { recOK = false; });
+    if (rec.readyState >= 1) recOK = isFinite(rec.duration) && rec.duration > 0;
+  }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+
+  var INTRO = "Hi there, welcome to my portfolio! I'm Pooja Jain, a full stack developer from Mumbai. I have ten years of experience in PHP and Python, building e-commerce platforms, WordPress sites and custom web applications. Recently at PixelKiosk, I built custom WordPress themes and plugins, and connected websites to REST APIs. I'm also curious about AI and machine learning. Scroll down to see my experience, or get in touch. Thanks for visiting!";
+
+  /* ---------- mouth ---------- */
+  var CX = 200, CY = 236;
+  var mFill = $('mFill'), mLine = $('mLine'), mClip = $('mClipPath'), mInner = $('mInner'), tongue = $('tongue'), teeth = $('teeth');
+  function setMouth(o, w) {
+    var hw = 17 * w;
+    var d = 'M' + (CX - hw) + ' ' + (CY - 2) +
+      ' Q' + CX + ' ' + (CY - 3 - o * 2) + ' ' + (CX + hw) + ' ' + (CY - 2) +
+      ' Q' + CX + ' ' + (CY + 5 + o * 25) + ' ' + (CX - hw) + ' ' + (CY - 2) + ' Z';
+    mFill.setAttribute('d', d); mLine.setAttribute('d', d); mClip.setAttribute('d', d);
+    mInner.style.opacity = Math.max(0, Math.min(1, (o - 0.05) * 7));
+    teeth.setAttribute('y', CY - 4);
+    tongue.setAttribute('cy', CY + 6 + o * 9);
+  }
+  setMouth(0, 1);
+
+  /* ---------- voice ---------- */
+  var hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  var voices = [];
+  function loadVoices() { if (hasTTS) { try { voices = speechSynthesis.getVoices().slice(); } catch (e) {} } }
+  if (hasTTS) { loadVoices(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); }
+  /* browsers do not report a voice's gender, so female voices are recognised by name */
+  var FEMALE = /female|woman|zira|heera|hazel|susan|aria|jenny|sonia|libby|samantha|karen|tessa|moira|fiona|victoria|veena|lekha|kalpana|swara|neerja|priya|raveena|shruti|siri|allison|ava|nicky|serena|kate|catherine/i;
+  var MALE = /\bmale\b|david|mark|ravi|hemant|rishi|daniel|alex|fred|guy|ryan|prabhat|madhur|george|james|thomas|aaron|arthur|oliver|rocko|eddy/i;
+  var voiceFemale = false;
+  function pickVoice() {
+    /* Indian English voices first, then Hindi voices (they read English with an Indian accent), then any English voice */
+    var isIN = function (v) { var l = (v.lang || '').toLowerCase().replace('_', '-'); return l === 'en-in' || /india/i.test(v.name); };
+    var isHI = function (v) { return /^hi/i.test(v.lang || ''); };
+    var pool = voices.filter(function (v) { return /^en/i.test(v.lang || '') || isHI(v); });
+    if (!pool.length) pool = voices;
+    var gender = function (v) { return FEMALE.test(v.name) ? 0 : MALE.test(v.name) ? 2 : 1; };
+    /* lower is better:
+       0 Indian-English female, 1 Indian-English unknown, 2 Hindi female, 3 Hindi unknown,
+       4 other English female, 5-7 Indian / Hindi male, 8+ everything else */
+    /* neural voices ("Natural", "Online", Google) sound like a real person; older ones sound robotic */
+    var NATURAL = /natural|online|neural|premium|enhanced|google/i;
+    var score = function (v) {
+      var g = gender(v), tier;
+      if (isIN(v)) tier = g === 0 ? 0 : g === 1 ? 1 : 5;
+      else if (isHI(v)) tier = g === 0 ? 2 : g === 1 ? 3 : 6;
+      else tier = g === 0 ? 4 : g === 1 ? 7 : 9;
+      var l = (v.lang || '').toLowerCase().replace('_', '-');
+      return tier * 10 + (NATURAL.test(v.name) ? 0 : 5) + (l === 'en-gb' ? 0 : 1);
+    };
+    var best = null, bs = 999;
+    pool.forEach(function (v) { var sc = score(v); if (sc < bs) { bs = sc; best = v; } });
+    /* voices whose name gives no gender are usually the female default (e.g. Google English India) */
+    voiceFemale = !!best && gender(best) !== 2;
+    return best;
+  }
+
+  /* ---------- speech bubble: one sentence at a time ---------- */
+  var sentences = [], sIdx = -1, words = [], starts = [], hi = -1;
+  function prepare(text) {
+    sentences = [];
+    var re = /[^.!?]+[.!?]*\s*/g, m;
+    while ((m = re.exec(text))) { if (m[0].trim()) sentences.push({ start: m.index, raw: m[0], len: m[0].trim().length }); }
+    sIdx = -1;
+  }
+  function showSentence(i) {
+    if (i === sIdx || !sentences[i]) return;
+    sIdx = i; hi = -1; words = []; starts = [];
+    var s = sentences[i], re = /\S+/g, m;
+    bubble.innerHTML = '';
+    var p = document.createElement('p'); p.style.margin = '0';
+    while ((m = re.exec(s.raw))) {
+      var sp = document.createElement('span'); sp.textContent = m[0];
+      p.appendChild(sp); p.appendChild(document.createTextNode(' '));
+      words.push(sp); starts.push(s.start + m.index);
+    }
+    bubble.appendChild(p);
+  }
+  function atChar(ci) {
+    var si = 0;
+    for (var i = 0; i < sentences.length; i++) { if (sentences[i].start <= ci) si = i; else break; }
+    showSentence(si);
+    var wi = 0;
+    for (var j = 0; j < starts.length; j++) { if (starts[j] <= ci) wi = j; else break; }
+    if (wi === hi) return;
+    if (words[hi]) words[hi].classList.remove('on');
+    if (words[wi]) words[wi].classList.add('on');
+    hi = wi;
+  }
+
+  var armed = true;
+  var state = { lastSpeak: 0, blocked: false, silent: false, started: false, speaking: false, pulse: 0, run: 0, t0: 0, est: 0, gotBoundary: false, len: 1, cur: 0, curT0: 0 };
+  function setLabel(txt, ping) { toggleBtn.textContent = txt; toggleBtn.classList.toggle('ping', !!ping); }
+  function finish(run) {
+    if (run !== state.run) return;
+    state.speaking = false;
+    if (words[hi]) words[hi].classList.remove('on');
+    if (!state.blocked && !state.silent) st.textContent = '';
+    setLabel(state.blocked ? 'Hear me' : 'Replay', state.blocked);
+  }
+  function stop() {
+    state.run++;
+    if (rec) { try { rec.pause(); rec.ontimeupdate = rec.onended = null; } catch (e) {} }
+    if (hasTTS) { try { speechSynthesis.cancel(); } catch (e) {} }
+    state.speaking = false;
+    if (words[hi]) words[hi].classList.remove('on');
+    st.textContent = '';
+    setLabel('Replay', false);
+  }
+
+  var keep = [];   /* keep references so phones do not drop the utterances */
+  function speak(viaGesture) {
+    var wasBusy = false;
+    if (hasTTS) { try { wasBusy = speechSynthesis.speaking || speechSynthesis.pending; } catch (e) {} }
+    stop();
+    armed = false; state.lastSpeak = performance.now();
+    state.blocked = false; state.silent = false; state.started = false;
+    var run = state.run, text = INTRO;
+    prepare(text); showSentence(0);
+    state.len = text.length;
+    state.t0 = performance.now();
+    state.est = Math.max(1600, text.split(' ').length * 400);
+    state.gotBoundary = false; state.speaking = true; state.cur = 0; state.curT0 = 0;
+    setLabel('Stop', false);
+    /* safety: never let the lips run on forever if the device never reports the end */
+    setTimeout(function () { if (run === state.run && state.speaking) finish(run); }, state.est * 2 + 4000);
+    if (recOK) {
+      /* words follow the recording's progress; a pause is not treated as a boundary-less voice */
+      state.gotBoundary = true; state.started = true;
+      rec.ontimeupdate = function () {
+        if (run !== state.run || !rec.duration) return;
+        state.pulse = 1;
+        atChar(Math.floor(Math.min(0.999, rec.currentTime / rec.duration) * state.len));
+      };
+      rec.onended = function () { finish(run); };
+      try { rec.currentTime = 0; } catch (e) {}
+      var pr = rec.play();
+      if (pr && pr.catch) pr.catch(function () {
+        if (run !== state.run) return;
+        /* the browser wants a tap before sound plays */
+        state.blocked = true;
+        st.textContent = 'Tap anywhere to hear my voice.';
+        setLabel('Hear me', true);
+        state.speaking = false;
+      });
+      return;
+    }
+    if (!hasTTS) {
+      state.silent = true;
+      st.textContent = 'This browser has no voice. Try Chrome or Safari for sound.';
+      setTimeout(function () { finish(run); }, state.est);
+      return;
+    }
+    loadVoices();
+    try { speechSynthesis.resume(); } catch (e) {}
+    var v = pickVoice(), last = sentences.length - 1;
+    var utts = sentences.map(function (s, i) {
+      var u = new SpeechSynthesisUtterance(s.raw.trim());
+      u.lang = 'en-IN';
+      if (v) { u.voice = v; u.lang = v.lang || 'en-IN'; }
+      u.rate = 0.95; u.pitch = voiceFemale ? 1 : 1.3;
+      u.onstart = function () {
+        if (run !== state.run) return;
+        state.started = true; state.cur = i; state.curT0 = performance.now();
+        showSentence(i);
+        st.textContent = '';
+      };
+      u.onboundary = function (e) {
+        if (run !== state.run) return;
+        state.gotBoundary = true; state.pulse = 1;
+        atChar(s.start + e.charIndex);
+      };
+      u.onend = function () {
+        if (run !== state.run) return;
+        if (i === last) {
+          var remain = state.est * 0.5 - (performance.now() - state.t0);
+          if (!state.started || remain > 1500) { finish(run); } else { finish(run); }
+        }
+      };
+      u.onerror = function (e) {
+        if (run !== state.run) return;
+        if (e && e.error === 'not-allowed') {
+          /* sound waits for a tap; the words and lips carry on without it */
+          if (state.blocked) return;
+          state.blocked = true;
+          st.textContent = 'Tap anywhere to hear my voice.';
+          setLabel('Stop', true);
+          setTimeout(function () { finish(run); }, Math.max(500, state.est * 0.85 - (performance.now() - state.t0)));
+          return;
+        }
+        if (i === last) finish(run);
+      };
+      return u;
+    });
+    keep = utts;
+    var go = function () {
+      if (run !== state.run) return;
+      try { utts.forEach(function (u) { speechSynthesis.speak(u); }); } catch (e) { finish(run); }
+    };
+    if (wasBusy) setTimeout(go, 80); else go();
+
+    /* if nothing starts within a few seconds this device has no usable voice */
+    setTimeout(function () {
+      if (run !== state.run || state.started || state.blocked) return;
+      if (viaGesture) {
+        state.silent = true;
+        st.textContent = 'No voice found here. Open this page in Chrome or Safari for sound.';
+      } else {
+        state.blocked = true;
+        st.textContent = 'Tap anywhere to hear my voice.';
+        setLabel('Stop', true);
+      }
+    }, 3500);
+  }
+
+  toggleBtn.addEventListener('click', function () { if (state.speaking) stop(); else speak(true); });
+
+  /* the intro starts when the visitor starts scrolling */
+  addEventListener('scroll', function () { if (armed && scrollY > 40) speak(false); }, { passive: true });
+
+  /* the first tap or key press gives the browser permission to play sound */
+  function gesture(e) {
+    if (!(armed || state.blocked)) return;
+    if (performance.now() - state.lastSpeak < 700) return;
+    if (e.target && e.target.closest && e.target.closest('#talkToggle')) return;
+    speak(true);
+  }
+  var tx = 0, ty0 = 0;
+  addEventListener('touchstart', function (e) { var p = e.touches[0]; tx = p.clientX; ty0 = p.clientY; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    var p = e.changedTouches[0];
+    if (Math.abs(p.clientX - tx) < 10 && Math.abs(p.clientY - ty0) < 10) gesture(e);
+  }, { passive: true });
+  addEventListener('click', gesture, { passive: true });
+  addEventListener('keydown', function (e) { if (e.key !== 'Escape' && e.key !== 'Tab') gesture(e); }, { passive: true });
+
+  /* ---------- animation loop ---------- */
+  var cur = { o: 0, w: 1 }, gaze = { x: 0, y: 0, tx: 0, ty: 0 };
+  var SHAPES = [1.0, 0.8, 1.22, 0.92, 1.1];
+  addEventListener('pointermove', function (e) {
+    var r = $('heroAvatar').getBoundingClientRect();
+    gaze.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+    gaze.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.4)) / (innerHeight / 2)));
+  });
+  var headG = $('headG'), pL = $('pupilL'), pR = $('pupilR');
+  var lerp = function (a, b, k) { return a + (b - a) * k; };
+
+  function frame(ts) {
+    var t = ts / 1000, to = 0, tw = 1, level = 0;
+    if (state.speaking) {
+      var syl = Math.abs(Math.sin(t * 11.5)) * 0.7 + Math.abs(Math.sin(t * 5.3 + 1)) * 0.3;
+      var gate = Math.sin(t * 2.3) > -0.82 ? 1 : 0.15;
+      to = (0.1 + syl * 0.6 * (0.65 + 0.35 * state.pulse)) * gate;
+      tw = SHAPES[Math.floor(t * 7.5) % SHAPES.length];
+      state.pulse *= 0.93; level = 1;
+      if (!state.gotBoundary && sentences.length) {
+        var ci;
+        if (state.started) {
+          /* phones rarely report word boundaries, so pace the words inside each sentence */
+          var s = sentences[state.cur];
+          var f = Math.min(0.999, (performance.now() - state.curT0) / (s.len * 62));
+          ci = s.start + Math.floor(f * s.len);
+        } else {
+          ci = Math.floor(Math.min(0.999, (performance.now() - state.t0) / state.est) * state.len);
+        }
+        atChar(ci);
+      }
+    }
+    cur.o = lerp(cur.o, to, 0.35); cur.w = lerp(cur.w, tw, 0.2);
+    setMouth(cur.o, cur.w);
+    gaze.x = lerp(gaze.x, gaze.tx, 0.08); gaze.y = lerp(gaze.y, gaze.ty, 0.08);
+    var pt = 'translate(' + (gaze.x * 4.5).toFixed(2) + ' ' + (gaze.y * 3).toFixed(2) + ')';
+    pL.setAttribute('transform', pt); pR.setAttribute('transform', pt);
+    if (!reduce) {
+      var rot = gaze.x * 3 + Math.sin(t * 1.3) * 1 + level * Math.sin(t * 3.1) * 2;
+      var ty = level * Math.sin(t * 9) * 1.3 + Math.sin(t * 1.1) * 0.8;
+      headG.setAttribute('transform', 'translate(' + (gaze.x * 2).toFixed(2) + ' ' + ty.toFixed(2) + ') rotate(' + rot.toFixed(2) + ' 200 275)');
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
